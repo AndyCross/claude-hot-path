@@ -35,7 +35,9 @@ Median of 100 cold starts for each client, under Docker, against the mock server
 ./bench/bench.sh all           # every client, then results/leaderboard.csv
 ```
 
-You need Docker and Python 3. You do not need an API key: the mock server in
+You need Docker, Python 3 and Go 1.25 or later on your `PATH`: both commands
+build the runner in `runner/` on the host before anything runs in Docker.
+You do not need an API key: the mock server in
 `mock/` replays recorded exchanges with their original timing. It is a thin
 wrapper around [claude-like-replayable](https://github.com/AndyCross/claude-like-replayable),
 which does the replaying and recording; `mock/main.go` only chooses the
