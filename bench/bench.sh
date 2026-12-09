@@ -44,6 +44,15 @@ run_once() { # $1 image, $2 key; prints runner JSON
     --entrypoint /runner "$1" "${ENTRY[@]}"
 }
 
+build_image() { # $1 client name
+  # A client that runs another client's source file names that directory in a
+  # one-line "context" file, and its Dockerfile is built against it. This is
+  # how one client.ts is measured on three runtimes without being copied.
+  local dir=clients/$1 ctx=clients/$1
+  [[ -f $dir/context ]] && ctx=clients/$(cat "$dir/context")
+  docker build -q -t "sc-$1" -f "$dir/Dockerfile" "$ctx" >/dev/null
+}
+
 load_meta() { # $1 client dir
   # Clear the previous client's values first: a meta.env that omits a key must
   # not inherit it from the client measured before.
@@ -59,7 +68,7 @@ measure() { # $1 client name
   [[ -f $dir/meta.env ]] || { echo "no clients/$1/meta.env" >&2; exit 1; }
   echo "== $1: building"
   local t0 t1
-  t0=$(date +%s); docker build -q -t "$img" "$dir" >/dev/null; t1=$(date +%s)
+  t0=$(date +%s); build_image "$1"; t1=$(date +%s)
   load_meta "$dir"
   local sizes toolchain libs="" tar
   # Sizes come from the exported image, so the host's binaries never count and
@@ -100,7 +109,7 @@ measure() { # $1 client name
 
 record() { # $1 client
   local dir=clients/$1 img=sc-$1
-  docker build -q -t "$img" "$dir" >/dev/null
+  build_image "$1"
   load_meta "$dir"
   start_mock record
   echo "== recording through the real API (key read from your shell, never written)"

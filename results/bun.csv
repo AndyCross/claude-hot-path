@@ -1,0 +1,2 @@
+client,kind,artefact_bytes,runtime_bytes,cold_start_ms_median,cold_start_ms_p95,turnaround_ms_median,tail_ms_median,client_ms_median,client_ms_p95,max_rss_kb_median,source_lines,runs,build_s,toolchain,commit
+bun,interpreted,4042,110050408,8.85,9.76,12.53,6.09,27.18,29.85,41104,85,100,2,bun 1.4.5,1ac8f58

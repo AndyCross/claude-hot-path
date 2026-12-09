@@ -1,0 +1,2 @@
+client,kind,artefact_bytes,runtime_bytes,cold_start_ms_median,cold_start_ms_p95,turnaround_ms_median,tail_ms_median,client_ms_median,client_ms_p95,max_rss_kb_median,source_lines,runs,build_s,toolchain,commit
+deno-compiled,binary,105905576,2778872,28.48,30.5,6.66,8.92,44.26,48.01,47592,85,100,9,"deno 2.9.8, compile",1ac8f58

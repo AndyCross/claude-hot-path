@@ -1,0 +1,2 @@
+client,kind,artefact_bytes,runtime_bytes,cold_start_ms_median,cold_start_ms_p95,turnaround_ms_median,tail_ms_median,client_ms_median,client_ms_p95,max_rss_kb_median,source_lines,runs,build_s,toolchain,commit
+bun-compiled,binary,109300728,2645104,8.8,9.75,10.67,4.58,24.21,30.35,38822,85,100,1,"bun 1.4.5, build --compile",1ac8f58
