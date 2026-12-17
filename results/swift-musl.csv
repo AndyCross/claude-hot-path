@@ -1,0 +1,2 @@
+client,kind,artefact_bytes,runtime_bytes,cold_start_ms_median,cold_start_ms_p95,turnaround_ms_median,tail_ms_median,client_ms_median,client_ms_p95,max_rss_kb_median,source_lines,runs,build_s,toolchain,commit
+swift-musl,binary,57224120,0,3.16,5.61,2.56,3.28,9.37,13.17,31892,114,100,1,"Swift version 6.4.4 (swift-6.4.4-RELEASE);Static Linux SDK 0.1.0, musl",30d70f0
