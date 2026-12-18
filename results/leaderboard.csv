@@ -5,6 +5,7 @@ csharp-tuned,binary,10866704,0,1.67,2.74,0.73,1.0,3.35,5.82,4432,344,100,0,dotne
 zig,binary,500032,0,1.39,2.58,0.99,1.42,3.67,5.07,2396,179,100,1,zig 0.17.0,2b9151b
 go,binary,6095008,0,1.73,2.66,1.1,1.82,4.42,5.83,6588,156,100,5,go version go1.27.3 linux/arm64,b8b43ec
 csharp,binary,5630168,2518688,3.01,4.26,1.4,2.86,7.09,12.33,7288,102,100,0,dotnet SDK 10.0.402,2b9151b
+kotlin-native,binary,25369232,1917960,3.64,6.22,1.49,3.85,8.91,12.39,18828,132,100,1,kotlinc-jvm 2.5.0;native-image 25.0.5.1 2026-11-17;--static-nolibc,d005e4b
 swift-musl,binary,57224120,0,3.16,5.61,2.56,3.28,9.37,13.17,31892,114,100,1,"Swift version 6.4.4 (swift-6.4.4-RELEASE);Static Linux SDK 0.1.0, musl",30d70f0
 swift-static,binary,57560744,23154008,6.46,8.76,4.51,4.74,15.96,20.86,29700,114,100,13,Swift version 6.4.4 (swift-6.4.4-RELEASE);-static-stdlib,30d70f0
 swift,binary,70592,104460496,8.8,11.77,3.29,5.45,17.84,23.8,36632,114,100,15,Swift version 6.4.4 (swift-6.4.4-RELEASE),30d70f0
@@ -15,5 +16,7 @@ deno-compiled,binary,105905576,2778872,28.48,30.5,6.66,8.92,44.26,48.01,47592,85
 deno,interpreted,4042,88340704,33.02,36.29,6.97,11.97,52.04,58.72,46394,85,100,1,deno 2.9.8,1ac8f58
 node,interpreted,4042,158463384,55.95,60.0,11.69,28.21,94.76,104.29,93522,85,100,31,node v26.14.0,1ac8f58
 python,interpreted,4088,37191724,123.78,130.82,1.9,15.17,140.37,149.61,21676,90,100,2,Python 3.14.8,eb1c95d
+kotlin-aot,interpreted,5888716,223135660,125.14,135.83,5.74,14.37,145.55,161.56,67314,132,100,0,kotlinc-jvm 2.5.0;OpenJDK Runtime Environment Temurin-25.0.5.1+2 (build 25.0.5.1+2-LTS);AOT cache,d005e4b
+kotlin,interpreted,5888716,200132524,207.03,226.41,23.49,20.0,247.29,269.85,81020,132,100,1,kotlinc-jvm 2.5.0;OpenJDK Runtime Environment Temurin-25.0.5.1+2 (build 25.0.5.1+2-LTS),d005e4b
 typescript-sdk,sdk,2683,179023240,99.57,106.12,9.91,28.37,137.25,146.33,106534,55,100,4,node v26.14.0;@anthropic-ai/sdk 1.14.0;packages: 6,1ac8f58
 python-sdk,sdk,2451,75401172,464.62,474.29,8.65,119.81,592.47,613.54,86128,55,100,0,Python 3.14.8;anthropic 1.15.0;packages: 16,edb666c

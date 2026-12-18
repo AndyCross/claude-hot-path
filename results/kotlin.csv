@@ -1,0 +1,2 @@
+client,kind,artefact_bytes,runtime_bytes,cold_start_ms_median,cold_start_ms_p95,turnaround_ms_median,tail_ms_median,client_ms_median,client_ms_p95,max_rss_kb_median,source_lines,runs,build_s,toolchain,commit
+kotlin,interpreted,5888716,200132524,207.03,226.41,23.49,20.0,247.29,269.85,81020,132,100,1,kotlinc-jvm 2.5.0;OpenJDK Runtime Environment Temurin-25.0.5.1+2 (build 25.0.5.1+2-LTS),d005e4b

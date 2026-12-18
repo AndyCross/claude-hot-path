@@ -1,0 +1,2 @@
+client,kind,artefact_bytes,runtime_bytes,cold_start_ms_median,cold_start_ms_p95,turnaround_ms_median,tail_ms_median,client_ms_median,client_ms_p95,max_rss_kb_median,source_lines,runs,build_s,toolchain,commit
+kotlin-native,binary,25369232,1917960,3.64,6.22,1.49,3.85,8.91,12.39,18828,132,100,1,kotlinc-jvm 2.5.0;native-image 25.0.5.1 2026-11-17;--static-nolibc,d005e4b

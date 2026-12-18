@@ -22,6 +22,7 @@ Median of 100 cold starts for each client, under Docker, against the mock server
 | [Zig](clients/zig/) | **3.67 ms** | 1.39 ms | 0.99 ms | 2.3 MB | 488 KB | 179 | [read](https://stepinto.dev/hot-path/a-claude-client-in-one-zig-file-under-half-a-megabyte/) |
 | [Go](clients/go/) | **4.42 ms** | 1.73 ms | 1.1 ms | 6.4 MB | 5.8 MB | 156 | [read](https://stepinto.dev/hot-path/a-claude-client-in-one-go-file/) |
 | [C#, ahead-of-time](clients/csharp/) | **7.09 ms** | 3.01 ms | 1.4 ms | 7.1 MB | 7.8 MB | 102 | [read](https://stepinto.dev/hot-path/a-claude-client-in-one-c-file-compiled-ahead-of-time/) |
+| [Kotlin, GraalVM native image](clients/kotlin-native/) | **8.91 ms** | 3.64 ms | 1.49 ms | 18.4 MB | 26.0 MB | 132 |  |
 | [Swift, static on musl](clients/swift-musl/) | **9.37 ms** | 3.16 ms | 2.56 ms | 31.1 MB | 54.6 MB | 114 |  |
 | [Swift, static standard library](clients/swift-static/) | **15.96 ms** | 6.46 ms | 4.51 ms | 29.0 MB | 77.0 MB | 114 |  |
 | [Swift](clients/swift/) | **17.84 ms** | 8.8 ms | 3.29 ms | 35.8 MB | 99.7 MB | 114 |  |
@@ -32,10 +33,12 @@ Median of 100 cold starts for each client, under Docker, against the mock server
 | [TypeScript on Deno](clients/deno/) | **52.04 ms** | 33.02 ms | 6.97 ms | 45.3 MB | 84.3 MB | 85 |  |
 | [TypeScript on Node](clients/node/) | **94.76 ms** | 55.95 ms | 11.69 ms | 91.3 MB | 151.1 MB | 85 |  |
 | [Python, standard library](clients/python/) | **140.37 ms** | 123.78 ms | 1.9 ms | 21.2 MB | 35.5 MB | 90 | [read](https://stepinto.dev/hot-path/the-hot-path-to-claude-in-python-with-and-without-the-sdk/) |
+| [Kotlin on the JVM, with an AOT cache](clients/kotlin-aot/) | **145.55 ms** | 125.14 ms | 5.74 ms | 65.7 MB | 218.4 MB | 132 |  |
+| [Kotlin on the JVM](clients/kotlin/) | **247.29 ms** | 207.03 ms | 23.49 ms | 79.1 MB | 196.5 MB | 132 |  |
 | [TypeScript, official SDK](clients/typescript-sdk/) | **137.25 ms** | 99.57 ms | 9.91 ms | 104.0 MB | 170.7 MB | 55 |  |
 | [Python, official SDK](clients/python-sdk/) | **592.47 ms** | 464.62 ms | 8.65 ms | 84.1 MB | 71.9 MB | 55 | [read](https://stepinto.dev/hot-path/the-hot-path-to-claude-in-python-with-and-without-the-sdk/) |
 
-"Ships" is the artefact plus any runtime it needs. The two SDK rows are references and are not entries: each uses the official package (`anthropic` for Python, `@anthropic-ai/sdk` for TypeScript) the way its documentation says. The five TypeScript rows that are not the SDK all run the same file, [`clients/node/client.ts`](clients/node/client.ts), unchanged. The three Swift rows build the same file, [`clients/swift/client.swift`](clients/swift/client.swift), linked three ways. The full board, with p95 figures, toolchain versions and the commit each row was measured at, is [`results/leaderboard.csv`](results/leaderboard.csv).
+"Ships" is the artefact plus any runtime it needs. The two SDK rows are references and are not entries: each uses the official package (`anthropic` for Python, `@anthropic-ai/sdk` for TypeScript) the way its documentation says. The five TypeScript rows that are not the SDK all run the same file, [`clients/node/client.ts`](clients/node/client.ts), unchanged. The three Swift rows build the same file, [`clients/swift/client.swift`](clients/swift/client.swift), linked three ways. The three Kotlin rows run the same file, [`clients/kotlin/client.kt`](clients/kotlin/client.kt): as a jar on the JVM, as the same jar with the JDK's AOT cache, and compiled by GraalVM's `native-image`. The full board, with p95 figures, toolchain versions and the commit each row was measured at, is [`results/leaderboard.csv`](results/leaderboard.csv).
 
 ## Run it
 
